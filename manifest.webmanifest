@@ -1,0 +1,14 @@
+{
+  "name": "Học Chứng Khoán Việt Nam",
+  "short_name": "Học Chứng Khoán",
+  "description": "App học và mô phỏng đầu tư chứng khoán Việt Nam: lộ trình, bài tập kèm lời giải, giao dịch tiền ảo.",
+  "lang": "vi",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "background_color": "#071a2e",
+  "theme_color": "#071a2e",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}

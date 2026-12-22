@@ -21,3 +21,13 @@ Mở file `index.html` trong trình duyệt, hoặc bật GitHub Pages (Settings
 ## Lưu ý quan trọng
 
 Đây là app **học tập và mô phỏng**. Giá cổ phiếu trong app là giá mô phỏng, không phải giá thị trường thật. App không đặt lệnh thật và nội dung không phải tư vấn đầu tư. Hãy kiểm chứng thông tin từ nguồn chính thức (HOSE, HNX, Ủy ban Chứng khoán Nhà nước, báo cáo doanh nghiệp) và tự chịu trách nhiệm với quyết định đầu tư của mình.
+
+## 📲 Cài app & chia sẻ cho bạn bè
+
+Link cài app: https://chieubinh.github.io/hoc-chung-khoan-viet-nam/
+
+- Bấm nút **🔗 Chia sẻ link cài app** trong app để gửi link qua Messenger/Zalo/Facebook.
+- Bạn bè mở link rồi bấm **📲 Cài app lên điện thoại**:
+  - iPhone (Safari): Chia sẻ → Thêm vào màn hình chính → Thêm.
+  - Android (Chrome): menu ⋮ → Cài đặt ứng dụng / Thêm vào màn hình chính.
+- Sau khi cài, app có biểu tượng riêng trên màn hình chính và mở như app thật.

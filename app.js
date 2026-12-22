@@ -250,7 +250,7 @@ function confetti() {
 /* ---------- Chia sẻ ---------- */
 async function shareApp(text) {
   const url = location.href.split("#")[0];
-  const data = { title: "Học Chứng Khoán Việt Nam", text: text || "App học & mô phỏng đầu tư chứng khoán Việt Nam: lộ trình, bài tập kèm lời giải, giao dịch tiền ảo 100 triệu.", url };
+  const data = { title: "Học Chứng Khoán Việt Nam", text: text || "📈 Cài app Học Chứng Khoán Việt Nam miễn phí: mở link này rồi bấm nút 📲 Cài app (iPhone: Chia sẻ → Thêm vào màn hình chính). Có lộ trình học, bài tập kèm lời giải, giao dịch mô phỏng 100 triệu tiền ảo.", url };
   if (navigator.share) {
     try { await navigator.share(data); return; } catch (e) { if (e && e.name === "AbortError") return; }
   }
@@ -260,6 +260,36 @@ async function shareApp(text) {
   } catch (e) {
     prompt("Sao chép link này để chia sẻ:", url);
   }
+}
+
+
+/* ---------- Cài app lên điện thoại (PWA) ---------- */
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstallPrompt = e; });
+window.addEventListener("appinstalled", () => { deferredInstallPrompt = null; toast("🎉 Đã cài app! Mở từ màn hình chính để học mỗi ngày nhé."); });
+function isInstalledApp() {
+  return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+}
+async function installApp() {
+  if (isInstalledApp()) { toast("✅ App đã được cài trên máy này rồi."); return; }
+  if (deferredInstallPrompt) {
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    if (choice && choice.outcome === "accepted") toast("🎉 Đang cài app lên điện thoại…");
+    return;
+  }
+  const ua = navigator.userAgent || "";
+  if (/iPhone|iPad|iPod/i.test(ua)) {
+    alert("📲 Cài app trên iPhone:\n\n1) Mở link này bằng Safari\n2) Bấm nút Chia sẻ (hình vuông có mũi tên lên) ở thanh dưới\n3) Chọn \"Thêm vào màn hình chính\"\n4) Bấm \"Thêm\"\n\nXong! App sẽ có biểu tượng riêng trên màn hình chính như app thật.");
+  } else if (/Android/i.test(ua)) {
+    alert("📲 Cài app trên Android:\n\n1) Mở link này bằng Chrome\n2) Bấm menu ⋮ ở góc trên bên phải\n3) Chọn \"Cài đặt ứng dụng\" hoặc \"Thêm vào màn hình chính\"\n\nXong! App sẽ có biểu tượng riêng trên màn hình chính như app thật.");
+  } else {
+    alert("📲 Cài app:\n\nTrên điện thoại, mở link này rồi chọn \"Thêm vào màn hình chính\" (iPhone Safari: Chia sẻ → Thêm vào màn hình chính; Android Chrome: menu ⋮ → Cài đặt ứng dụng).\n\nTrên máy tính Chrome/Edge: bấm biểu tượng cài đặt ở cuối thanh địa chỉ.");
+  }
+}
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
 }
 
 /* ---------- Điều hướng tab ---------- */
@@ -306,7 +336,8 @@ function renderHome() {
       <div class="hero-btns">
         <button class="btn btn-white" onclick="goTab('roadmap')">${nl ? "▶ Học tiếp: " + nl.title.split(":")[0] : "🎓 Đã học hết lộ trình"}</button>
         <button class="btn btn-ghost" onclick="openSearch()">🔍 Tìm kiếm nhanh</button>
-        <button class="btn btn-ghost" onclick="shareApp()">↗ Chia sẻ app</button>
+        <button class="btn btn-ghost" onclick="installApp()">📲 Cài app lên điện thoại</button>
+        <button class="btn btn-ghost" onclick="shareApp()">🔗 Chia sẻ link cài app</button>
       </div>
     </div>
     <div class="grid">
@@ -620,10 +651,11 @@ function renderProgress() {
       </div>
     </div>
     <div class="card">
-      <h3>↗ Chia sẻ & lan tỏa</h3>
-      <p>Rủ bạn bè học cùng để giữ động lực mỗi ngày.</p>
+      <h3>📲 Cài app & chia sẻ link</h3>
+      <p>Cài app lên màn hình chính để mở nhanh mỗi ngày. Gửi link cho bạn bè, họ mở link rồi bấm "Cài app" là dùng được ngay.</p>
       <div class="chip-row">
-        <button class="btn btn-share" onclick="shareApp()">↗ Chia sẻ app</button>
+        <button class="btn btn-primary" onclick="installApp()">📲 Cài app lên điện thoại</button>
+        <button class="btn btn-share" onclick="shareApp()">🔗 Chia sẻ link cài app</button>
         <button class="btn" onclick="shareAchievement()">🏆 Chia sẻ thành tích</button>
       </div>
     </div>
@@ -670,7 +702,8 @@ function renderDrawer() {
       ${state.favSources.length ? state.favSources.map(n => { const s = SOURCES.find(x => x.name === n); return s ? `<p style="margin:5px 0">★ <a href="${s.url}" target="_blank" rel="noopener noreferrer" style="color:var(--cyan);font-weight:700;text-decoration:none">${s.name} ↗</a></p>` : ""; }).join("") : "<p>Chưa có nguồn yêu thích. Vào tab Nguồn học và bấm ☆.</p>"}
     </div>
     <button class="menu-item" onclick="closeDrawer();goTab('progress')"><span class="mi">⏰</span><span>Cài đặt nhắc học & mục tiêu<small>Đang nhắc lúc ${state.reminder} • mục tiêu ${state.goalMins} phút/ngày • 🔥 ${streak()} ngày</small></span></button>
-    <button class="menu-item" onclick="shareApp()"><span class="mi">↗</span><span>Chia sẻ app cho bạn bè<small>Mở bảng chia sẻ của điện thoại hoặc sao chép link</small></span></button>
+    <button class="menu-item" onclick="installApp()"><span class="mi">📲</span><span>Cài app lên điện thoại<small>Thêm biểu tượng app vào màn hình chính, mở như app thật</small></span></button>
+    <button class="menu-item" onclick="shareApp()"><span class="mi">🔗</span><span>Chia sẻ link cài app cho bạn bè<small>Bạn bè mở link, bấm Cài app là sử dụng được ngay</small></span></button>
     <button class="menu-item" onclick="shareAchievement()"><span class="mi">🏆</span><span>Chia sẻ thành tích<small>⭐ ${state.xp} XP • Cấp ${level()} • 🔥 ${streak()} ngày học</small></span></button>`;
 }
 function openDrawer() { renderDrawer(); $("#drawerOverlay").hidden = false; }
