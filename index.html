@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Học Chứng Khoán Việt Nam — Lộ trình, bài tập & mô phỏng</title>
+<meta name="description" content="App học và luyện tập đầu tư chứng khoán Việt Nam: lộ trình 4 chặng, 12 bài tập mô phỏng kèm lời giải, giao dịch tiền ảo 100 triệu đồng. Học tập/mô phỏng, không phải tư vấn đầu tư.">
+<meta property="og:title" content="Học Chứng Khoán Việt Nam">
+<meta property="og:description" content="Lộ trình học, bài tập mô phỏng kèm lời giải và giao dịch tiền ảo để luyện tập đầu tư chứng khoán Việt Nam.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#071a2e">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">📈</div>
+    <div>
+      <h1>Học Chứng Khoán Việt Nam</h1>
+      <p>Lộ trình • Bài tập • Mô phỏng tiền ảo</p>
+    </div>
+  </div>
+  <div class="top-actions">
+    <button class="icon-btn" id="btnShareTop" title="Chia sẻ app" aria-label="Chia sẻ app">↗</button>
+    <button class="icon-btn" id="btnSearchTop" title="Tìm kiếm nhanh" aria-label="Tìm kiếm nhanh">🔍</button>
+  </div>
+</header>
+
+<div class="ticker" aria-label="Bảng giá mô phỏng">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<main id="app">
+  <section class="tab-page active" id="page-home"></section>
+  <section class="tab-page" id="page-roadmap"></section>
+  <section class="tab-page" id="page-practice"></section>
+  <section class="tab-page" id="page-sim"></section>
+  <section class="tab-page" id="page-sources"></section>
+  <section class="tab-page" id="page-progress"></section>
+</main>
+
+<button id="fabMenu" aria-label="Menu quản lý thông minh">☰<span>Menu</span></button>
+
+<div class="overlay" id="drawerOverlay" hidden>
+  <aside class="drawer" role="dialog" aria-label="Menu quản lý thông minh">
+    <div class="drawer-head">
+      <h2>🧭 Menu quản lý thông minh</h2>
+      <button class="icon-btn" data-close="drawerOverlay" aria-label="Đóng">✕</button>
+    </div>
+    <div id="drawerBody"></div>
+  </aside>
+</div>
+
+<div class="overlay" id="searchOverlay" hidden>
+  <div class="sheet" role="dialog" aria-label="Tìm kiếm nhanh">
+    <div class="drawer-head">
+      <h2>🔍 Tìm kiếm nhanh</h2>
+      <button class="icon-btn" data-close="searchOverlay" aria-label="Đóng">✕</button>
+    </div>
+    <input id="searchInput" type="search" placeholder="Gõ không dấu cũng được: pe, co tuc, cat lo, FPT…" autocomplete="off">
+    <div class="chip-row" id="searchChips"></div>
+    <div id="searchResults"></div>
+    <button class="btn btn-chatgpt" id="btnAskChatGPT">🤖 Hỏi ChatGPT về từ khóa này</button>
+    <p class="note">Nút này mở ChatGPT ở tab/app bên ngoài với câu hỏi soạn sẵn. Hãy kiểm chứng thông tin đầu tư từ nguồn chính thức (HOSE, HNX, Ủy ban Chứng khoán, báo cáo doanh nghiệp) trước khi quyết định.</p>
+  </div>
+</div>
+
+<div class="overlay" id="lessonOverlay" hidden>
+  <div class="sheet sheet-tall" role="dialog" aria-label="Bài học">
+    <div class="drawer-head">
+      <h2 id="lessonTitle">Bài học</h2>
+      <button class="icon-btn" data-close="lessonOverlay" aria-label="Đóng">✕</button>
+    </div>
+    <div id="lessonBody"></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+<canvas id="confetti"></canvas>
+
+<nav class="bottom-nav" aria-label="Điều hướng chính">
+  <button data-tab="home" class="active"><span>🏠</span>Trang chủ</button>
+  <button data-tab="roadmap"><span>🗺️</span>Lộ trình</button>
+  <button data-tab="practice"><span>✏️</span>Luyện tập</button>
+  <button data-tab="sim"><span>💹</span>Mô phỏng</button>
+  <button data-tab="sources"><span>📚</span>Nguồn học</button>
+  <button data-tab="progress"><span>🏆</span>Tiến độ</button>
+</nav>
+
+<script src="app.js"></script>
+</body>
+</html>
